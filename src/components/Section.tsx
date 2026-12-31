@@ -56,7 +56,7 @@ export function Section({
       className={`section ${tones[tone]}`}
     >
       <div className="wrap">
-        <Reveal className="sec-head">
+        <Reveal className="sec-head is-start">
           <p className="sec-label">{label}</p>
           <h2 id={`${id}-heading`} className="t-heading">
             <Heading text={heading} accent={accent} />

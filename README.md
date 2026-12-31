@@ -27,8 +27,8 @@ torn-paper edges.
 The measured values are in `design/tokens.json`, with a list of what was
 matched, what was substituted and what was not copied.
 
-- Typefaces: DM Sans stands in for Goga, and Newsreader for Azurio. Both of
-  Section's faces are commercial. If Alma licenses them, change `src/app/fonts.ts`.
+- Typefaces: Instrument Serif stands in for Harvey Serif, and Inter for Harvey
+  Sans (ABC Diatype). Both are open-licensed. Harvey's font files are not used.
 - Nothing of Section's own was copied: no logo, illustration, photograph, icon,
   paper texture, copy or font file. The hero illustration and the notebook were
   generated in Higgsfield. The torn edges are drawn in `src/components/Torn.tsx`.
@@ -41,12 +41,21 @@ matched, what was substituted and what was not copied.
 - The voice is Alma's, not Section's: full, measured sentences.
 - The hero's motion is written with GSAP (`gsap`, `@gsap/react`, both under
   GreenSock's standard no-charge licence) in `src/components/Hero.tsx`: the
-  picture settles from a slight zoom, the title rises line by line, the
-  picture moves in as the page scrolls and leans a few pixels away from the
-  cursor. None of it runs when the visitor asks for reduced motion, and the
-  page reads the same without JavaScript.
+  headline rises line by line, then the sentences and the button follow.
+  None of it runs when the visitor asks for reduced motion, and the page
+  reads the same without JavaScript. The hero keeps the campus watercolor,
+  regraded darker. The Story Center mock is an illustration with sample data.
+
 - The earlier design (serif headings, a label column beside each section) is
   kept on the branch `v1-prospectus`.
+
+## Navigation dropdowns
+
+The live menu is a row of anchor links. A Harvey-style dropdown panel is in
+`src/components/NavDropdown.tsx`, with its links in `navDropdowns` in
+`src/content/site.ts`. To turn the panels on, set `navDropdowns.enabled` to
+`true`. Library and Our story then show a chevron and a panel. The other
+items stay plain links.
 
 ## Where things live
 

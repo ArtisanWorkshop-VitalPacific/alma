@@ -21,12 +21,12 @@ export default function Home() {
         <CaseStrip />
         <Subjects />
         <Purpose />
+        <Story />
         <Library />
         <Approach />
         <Standards />
         <Fees />
         <Faq />
-        <Story />
         <Contact />
       </main>
       <Footer />

@@ -40,9 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Non-portrait images are still downloaded by scripts/fetch-images.mjs when absent.
-# The people portraits and CREDITS.md are committed.
-/public/images/hero.jpg
+# Most non-portrait images are still downloaded by scripts/fetch-images.mjs when absent.
+# The regraded hero, the people portraits and CREDITS.md are committed.
 /public/images/proof.jpg
 /public/images/notebook.png
 /public/images/biola-bell-tower.jpg

@@ -21,4 +21,4 @@ Free for commercial use under the [Pexels license](https://www.pexels.com/licens
 | `portrait-6.jpg` | Adjuncts, story library | Speak Media Uganda | https://www.pexels.com/photo/confident-businesswoman-in-professional-attire-outdoors-37118097/ |
 | `portrait-7.jpg` | Alumni, story library | Julien Realtor | https://www.pexels.com/photo/businessman-standing-confidently-outdoors-in-summer-37842958/ |
 
-The other site images (hero illustration, manuscript photograph, notebook cutout, and the Biola campus photographs and logo) are unchanged and remain documented in `src/content/images.json`.
+The hero painting is the existing Higgsfield watercolor, regraded darker and less saturated for the page. The manuscript photograph, notebook cutout, and the Biola campus photographs and logo are unchanged and remain documented in `src/content/images.json`.

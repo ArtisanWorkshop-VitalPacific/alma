@@ -40,23 +40,40 @@ export const site = {
 };
 
 export const nav = [
-  { href: "#purpose", label: "Purpose" },
+  { href: "#subjects", label: "Who we write about" },
+  { href: "#story", label: "Our story" },
   { href: "#library", label: "Library" },
   { href: "#approach", label: "Approach" },
   { href: "#standards", label: "Standards" },
   { href: "#fees", label: "Fees" },
-  { href: "#story", label: "Our story" },
 ];
+
+/**
+ * Harvey-style dropdown panels. The live nav stays a row of anchor links
+ * while `enabled` is false. Set it to true to show chevrons and panels.
+ * Panel links use labels already on the page.
+ */
+export const navDropdowns = {
+  enabled: false,
+  panels: {
+    "#library": [
+      { href: "#library", label: "Story library" },
+      { href: "#search", label: "How the search works" },
+      { href: "#connections", label: "Connections" },
+    ],
+    "#story": [
+      { href: "#story", label: "Our story" },
+      { href: "#questions", label: "Questions" },
+    ],
+  } as Record<string, { href: string; label: string }[]>,
+};
 
 /** The one call to action. It opens an email, so it says so. */
 export const cta = { href: "#contact", label: "Write to us" };
 
 export const hero = {
   heading: "A university is best understood through the lives of its people.",
-  /**
-   * Two sentences over the hero illustration. A phone shows the first only,
-   * so that the text stays on the sky.
-   */
+  /** Two sentences under the hero headline. */
   body: [
     "Alma’s journalists document the careers and contributions of your alumni, adjuncts, professors, staff and friends in reported profiles.",
     "We build a searchable story library for your institution, so that your staff can find the right story for a publication or a campaign.",
