@@ -7,13 +7,12 @@ import Image from "next/image";
 import { useRef } from "react";
 import { photos } from "@/content/images";
 import { cta, hero } from "@/content/site";
-import { HeroMock } from "./HeroMock";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
 /**
- * The story leads. The headline sits over the darkened campus painting,
- * and the Story Center mock is framed on that same painting below.
+ * The story leads. The headline, the sentences and the calls to action
+ * sit over the darkened campus painting.
  *
  * Motion, skipped when the visitor asks for reduced motion: the headline
  * rises line by line, then the sentences and the button follow.
@@ -101,7 +100,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <HeroMock />
     </section>
   );
 }

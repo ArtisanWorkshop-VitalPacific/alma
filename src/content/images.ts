@@ -41,6 +41,9 @@ function photo(name: PhotoName): Photo {
  * portrait3, portrait5, portrait6 and portrait7: stock portraits from Pexels.
  *   They are shown with a group label only, never with a name, a quote or a story.
  *   Sources and photographers are in public/images/CREDITS.md.
+ * purposeEditorial, purposeInterview, purposeArchive: Pexels photographs for
+ *   the purpose tiles. purposeAlumni is a crop of the photograph Matt Weaver
+ *   provided for alumni.
  */
 export const photos = Object.fromEntries(
   (Object.keys(manifest) as PhotoName[]).map((name) => [name, photo(name)]),

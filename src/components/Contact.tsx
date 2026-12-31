@@ -13,7 +13,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="on-dark bg-night"
+      className="on-dark paper-charcoal contact-band"
     >
       <div className="wrap grid gap-x-16 gap-y-10 pb-[var(--section)] pt-[var(--section)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.94fr)]">
         <div className="flex flex-col">

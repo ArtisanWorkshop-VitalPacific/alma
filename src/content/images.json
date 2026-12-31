@@ -54,12 +54,12 @@
   },
   "portrait3": {
     "file": "portrait-3.jpg",
-    "source": "https://www.pexels.com/photo/a-female-professor-teaching-her-student-5306457/",
+    "source": "https://www.pexels.com/photo/3139595/",
     "width": 1200,
     "height": 1500,
-    "credit": "Antoni Shkraba",
-    "page": "https://www.pexels.com/photo/a-female-professor-teaching-her-student-5306457/",
-    "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAeABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQBAgMF/8QAJhAAAgIBBAICAQUAAAAAAAAAAQIDEQAEBRIhEzFBURQicaHR8f/EABcBAAMBAAAAAAAAAAAAAAAAAAABAgP/xAAXEQEBAQEAAAAAAAAAAAAAAAAAASER/9oADAMBAAIRAxEAPwBTVSMNylRdOsoLE++zkbhoRKRMsYc+MDjdkV7oYtPq0kiSgAyuewaJ79/zjf5oi1MEvk8i1dnq695m0kMbRzgDaWX9K8AyXhme46yKbWxSJIjIimyvd9+usMaHO1+jkmnM6IeIceUqL4X819ZruMU2tYJDGFkQUyggCvn+8swmiWOSOZvIj8LugRfzWGqL1wLBRK9PwX39D9sJqrim17cEI1LTQsOBLIGtlr/MMymifTycHKnqxxHrDDpyR//Z"
+    "credit": "Rein Krijgsman",
+    "page": "https://www.pexels.com/photo/3139595/",
+    "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAUDBAL/xAAlEAACAQMDAgcAAAAAAAAAAAABAgMABBESITETIgUUQWFioaL/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQMCBP/EABwRAAICAgMAAAAAAAAAAAAAAAABETECIQMzYf/aAAwDAQACEQMRAD8AxntmlifTLMilu3AG/HvUxtcEhWcFmVtmJ3Iqw1ldpEes8ZbOFOeK5fErJ+mJoTkKO8NyflXPjtaorKj0928dxG0ZS3LJr1g84X0pW9pbzgojsyyJFrZME5yTgfVKUMSKs5PmIhnbuP5qdLvOM0pRwdSB2dfF65HPQTelKVbGjLs//9k="
   },
   "portrait4": {
     "file": "portrait-4.jpg",
@@ -111,5 +111,40 @@
     "optional": true,
     "credit": "Biola University",
     "page": "https://www.biola.edu/brand/toolkits-standards/logos"
+  },
+  "purposeEditorial": {
+    "file": "purpose-editorial.jpg",
+    "width": 1600,
+    "height": 1100,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAMEBf/EACkQAAIBAwMCBAcAAAAAAAAAAAECAwAEEQUSITFBBhNCYSIyNVFxkcH/xAAXAQADAQAAAAAAAAAAAAAAAAAAAgMB/8QAGhEAAgMBAQAAAAAAAAAAAAAAAAECETFCYf/aAAwDAQACEQMRAD8AlY6JbW96GiZ7kZG0OgXnNdtIbuOZ5pQiBuPiboKpBYRfPMQ7H0xsdo/pqd9DaQRnc0mT0TdnP7pKese44jPqEhtCJJ5ECtwMcluew/FKwCCKYMyxIdvBz2P2pU3Lwoooz6XNIUQmRyfdjWXxE7+cDubIbg59qUqiwTovpX02RvUUck980pSsQM//2Q==",
+    "source": "https://www.pexels.com/photo/a-woman-proof-reading-a-manuscript-7968806/",
+    "credit": "Ron Lach",
+    "page": "https://www.pexels.com/photo/a-woman-proof-reading-a-manuscript-7968806/"
+  },
+  "purposeInterview": {
+    "file": "purpose-interview.jpg",
+    "width": 1600,
+    "height": 1100,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAYEBf/EACQQAAICAgEEAQUAAAAAAAAAAAECAxEABDEFEiFBUSNhcYGx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAYEQEBAQEBAAAAAAAAAAAAAAAAAQIxIf/aAAwDAQACEQMRAD8A5271bqsO/Isk7xujV2CqFZW6jSLoIzObcPdcWTkntbi7+2qbOvUjMAXivuP695RB446hD3EisR83d8YaU9ZdSb6e7Ezikvts+ADXH2vGZpIhLPssUIBiFA+Dd84wmy9PAPWofHz/ADOpLy59+cYx64GepYOzOxZifycYxhqkf//Z",
+    "source": "https://www.pexels.com/photo/two-happy-people-having-a-conversation-3874038/",
+    "credit": "Gustavo Fring",
+    "page": "https://www.pexels.com/photo/two-happy-people-having-a-conversation-3874038/"
+  },
+  "purposeAlumni": {
+    "file": "purpose-alumni.jpg",
+    "width": 1400,
+    "height": 960,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASABgDASIAAhEBAxEB/8QAGQABAAMBAQAAAAAAAAAAAAAAAAMEBQEC/8QAJBAAAQQBAgYDAAAAAAAAAAAAAQACAxEEBRIGEyExQUIyYbH/xAAXAQADAQAAAAAAAAAAAAAAAAAAAQMC/8QAGREBAQEBAQEAAAAAAAAAAAAAAQAxEgIR/9oADAMBAAIRAxEAPwDekkIa126rPT7VXGz4ZMh8R+TTRJ7ErrIciSg6SJzwTQbahj06PCkcedtc525znmgLU/q5bANrm5u6qAHlFCYHesrRftaJ9RyXvTCebldewb+FZHEZJ06ySSZG2iI85JosJzjp1lxJG7yiIpOzv//Z",
+    "source": "provided by Matt Weaver",
+    "credit": "Matt Weaver"
+  },
+  "purposeArchive": {
+    "file": "purpose-archive.jpg",
+    "width": 1600,
+    "height": 1100,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAMCBAX/xAAnEAACAgECBAYDAAAAAAAAAAABAgMRABIhBDFBUQUTIiMzYXGBkf/EABcBAQEBAQAAAAAAAAAAAAAAAAEDAAL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAEQH/2gAMAwEAAhEDEQA/APNeNhCLZQNdAKeY/WSaLQHOk71Viq/ud/iUbcMqkxfMdYokgACshxbTX6mVrQEkKAPxvkZFXLJE4iWQxqBQF3zvrjNSFfKHvGwBQL4zGK8W7lHtmNTEbnpWYmjQRbIo37YxiFyiCFSFW9Xb6xjGc6cf/9k=",
+    "source": "https://www.pexels.com/photo/books-on-shelves-in-library-17082026/",
+    "credit": "Ahmet Polat",
+    "page": "https://www.pexels.com/photo/books-on-shelves-in-library-17082026/"
   }
 }

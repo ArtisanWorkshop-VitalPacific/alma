@@ -44,7 +44,7 @@ matched, what was substituted and what was not copied.
   headline rises line by line, then the sentences and the button follow.
   None of it runs when the visitor asks for reduced motion, and the page
   reads the same without JavaScript. The hero keeps the campus watercolor,
-  regraded darker. The Story Center mock is an illustration with sample data.
+  regraded darker, with the headline, the sentences and the calls to action.
 
 - The earlier design (serif headings, a label column beside each section) is
   kept on the branch `v1-prospectus`.
@@ -113,6 +113,9 @@ Static hosting: `npm run build` writes the site to `out/`.
 | `biola-bell-tower`, `biola-library` | Biola University press room stock photos | Need Biola's permission before launch. Scaled down to 2400px wide at build time. Used only in the "Our story" section. The page shows no credit line (removed at Matt's request on 2026-11-26). The source is recorded in `images.json`. |
 | `portrait-1`, `portrait-2`, `portrait-4` | Provided by Matt Weaver | Alumni, adjuncts and professors, and friends of the university. |
 | `portrait-3`, `portrait-5`, `portrait-6`, `portrait-7` | Pexels (photographers in `public/images/CREDITS.md`) | Stock. The page does not label them as stock. |
+| `purpose-editorial`, `purpose-interview`, `purpose-archive` | Pexels (photographers in `public/images/CREDITS.md`) | Purpose tiles. |
+| `purpose-alumni` | Crop of the alumni photograph provided by Matt Weaver | Purpose tile. |
+| `texture-slate`, `texture-umber`, `texture-charcoal`, `texture-wine` | Generated for this site | Distressed-paper panel backgrounds. Not Harvey’s files. |
 
 To make the repo self-contained, save the files into `public/images` under the
 names in `images.json`, delete the two `/public/images/` lines from `.gitignore`,
@@ -191,7 +194,9 @@ What does not exist yet:
   Interface drawings show names and running text as bars. The reference design
   shows customer quotations and before-and-after results. Alma has neither, so
   the "Our story" card shows the facts Matt supplied instead.
-- The library panels carry one caption: "Illustration with sample data."
+- The page carries no dashboard, no sample-data caption and no interface mock.
+  The story library is described in prose, with portraits of the people whose
+  stories it holds.
 - Stock portraits appear only beside a general label such as "Alumni". They are
   never given a name, a quote or a story. The page does not say that they are
   stock (removed at Matt's request on 2026-11-26).

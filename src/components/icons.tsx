@@ -55,42 +55,6 @@ export function Close(props: IconProps) {
   );
 }
 
-export function Search(props: IconProps) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
-      <circle cx="9" cy="9" r="5.25" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M13 13l3.5 3.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-export function Lock(props: IconProps) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
-      <rect
-        x="4.75"
-        y="9"
-        width="10.5"
-        height="7.5"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M7.25 9V6.75a2.75 2.75 0 015.5 0V9"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export function Arrow(props: IconProps) {
   return (
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
