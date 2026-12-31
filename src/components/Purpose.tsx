@@ -1,11 +1,13 @@
+import Image from "next/image";
+import { photos } from "@/content/images";
 import { purpose } from "@/content/site";
 import { Reveal } from "./Reveal";
 import { Heading } from "./Section";
 
 /**
- * Why a university commissions the work. The heading and the argument stay
- * beside the eight reasons on a wide screen. The first reason is the one
- * universities raise most often, so it carries the accent.
+ * Why a university commissions the work. Four image-led tiles carry the
+ * argument. The remaining notes keep the rest of the original meaning in
+ * a quieter row beneath.
  */
 export function Purpose() {
   return (
@@ -14,26 +16,45 @@ export function Purpose() {
       aria-labelledby="purpose-heading"
       className="section bg-paper"
     >
-      <div className="wrap split">
-        <Reveal className="split-head">
+      <div className="wrap">
+        <Reveal className="sec-head">
           <p className="sec-label">{purpose.label}</p>
-          <h2 id="purpose-heading" className="t-display-2 mt-3 max-w-[15ch]">
+          <h2 id="purpose-heading" className="t-heading">
             <Heading text={purpose.heading} accent={purpose.accent} />
           </h2>
-          <p className="t-lead mt-5 max-w-[32.5rem]">{purpose.lead}</p>
+          <p className="t-lead">{purpose.lead}</p>
         </Reveal>
 
-        <ul className="grid gap-2.5">
+        <ul className="purpose-grid sec-body">
           {purpose.reasons.map((reason, index) => (
-            <Reveal
-              as="li"
-              key={reason.title}
-              delay={Math.min(index, 3) * 70}
-              className={`row-card ${index === 0 ? "is-accent" : ""}`}
-            >
-              <h3>{reason.title}</h3>
-              <p>{reason.body}</p>
+            <Reveal as="li" key={reason.title} delay={index * 80}>
+              <article className="purpose-tile">
+                <div className="purpose-photo">
+                  <Image
+                    src={photos[reason.photo].src}
+                    alt={reason.alt}
+                    fill
+                    sizes="(min-width: 66.75rem) 560px, (min-width: 45.875rem) 46vw, 92vw"
+                    placeholder="blur"
+                    blurDataURL={photos[reason.photo].blurDataURL}
+                    className="object-cover"
+                  />
+                </div>
+                <div className={`purpose-caption paper-${reason.tone}`}>
+                  <h3>{reason.title}</h3>
+                  <p>{reason.body}</p>
+                </div>
+              </article>
             </Reveal>
+          ))}
+        </ul>
+
+        <ul className="purpose-notes">
+          {purpose.notes.map((note) => (
+            <li key={note.title}>
+              <h3>{note.title}</h3>
+              <p>{note.body}</p>
+            </li>
           ))}
         </ul>
       </div>

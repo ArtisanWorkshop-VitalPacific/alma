@@ -40,23 +40,39 @@ export const site = {
 };
 
 export const nav = [
-  { href: "#purpose", label: "Purpose" },
+  { href: "#subjects", label: "Who we write about" },
+  { href: "#story", label: "Our story" },
   { href: "#library", label: "Library" },
   { href: "#approach", label: "Approach" },
   { href: "#standards", label: "Standards" },
   { href: "#fees", label: "Fees" },
-  { href: "#story", label: "Our story" },
 ];
+
+/**
+ * Harvey-style dropdown panels. The live nav stays a row of anchor links
+ * while `enabled` is false. Set it to true to show chevrons and panels.
+ * Panel links use labels already on the page.
+ */
+export const navDropdowns = {
+  enabled: false,
+  panels: {
+    "#library": [
+      { href: "#library", label: "Story library" },
+      { href: "#search", label: "How the search works" },
+    ],
+    "#story": [
+      { href: "#story", label: "Our story" },
+      { href: "#questions", label: "Questions" },
+    ],
+  } as Record<string, { href: string; label: string }[]>,
+};
 
 /** The one call to action. It opens an email, so it says so. */
 export const cta = { href: "#contact", label: "Write to us" };
 
 export const hero = {
   heading: "A university is best understood through the lives of its people.",
-  /**
-   * Two sentences over the hero illustration. A phone shows the first only,
-   * so that the text stays on the sky.
-   */
+  /** Two sentences under the hero headline. */
   body: [
     "Alma’s journalists document the careers and contributions of your alumni, adjuncts, professors, staff and friends in reported profiles.",
     "We build a searchable story library for your institution, so that your staff can find the right story for a publication or a campaign.",
@@ -89,25 +105,25 @@ export const subjects = {
       title: "Alumni",
       body: "Graduates whose careers and contributions show what the university’s education makes possible.",
       photo: "portrait1",
-      alt: "A woman in a blue dress and glasses, smiling, seated in an office.",
+      alt: "A young alumna in a white blouse, smiling over her shoulder on a sunlit campus path.",
     },
     {
       title: "Adjuncts and professors",
       body: "Scholars and teachers, and the research and mentoring for which they are known.",
       photo: "portrait2",
-      alt: "A bearded man in round glasses and a striped shirt.",
+      alt: "A professor in a navy blazer and open-collar shirt, smiling outdoors among trees.",
     },
     {
       title: "Staff",
       body: "The people whose daily work students and colleagues rely on.",
       photo: "portrait3",
-      alt: "A woman in a maroon cardigan, smiling.",
+      alt: "A staff member in a light blazer, smiling on a sunlit campus lawn among autumn trees.",
     },
     {
       title: "Friends of the university",
       body: "Donors, parents, trustees and volunteers who empower the university’s mission.",
       photo: "portrait4",
-      alt: "A man in glasses and a navy blazer, standing by a window.",
+      alt: "Two people shaking hands, a gesture of friendship and support for the university.",
     },
   ] satisfies { title: string; body: string; photo: PhotoName; alt: string }[],
 };
@@ -117,232 +133,121 @@ export const purpose = {
   heading: "Why universities commission this work",
   /** The words of the heading set in the accent colour. */
   accent: "Why universities",
-  lead: "What a university’s people go on to do is the strongest evidence of its work. Finding those people, interviewing them at length and writing about them well takes time that few communications offices can spare. Alma works alongside your team. Your departments gain experienced editors and journalists on demand, and can flex with the calendar, for work that meets your standards and reflects your values.",
+  lead: "What a university’s people go on to do is the strongest evidence of its work. Alma works alongside your team.",
   reasons: [
     {
       title: "Editorial capacity on demand",
-      body: "A magazine deadline, a campaign or a reunion year can call for more writing than a permanent staff can absorb. We work alongside your team and accept profiles one at a time, so an office can flex for a single issue or for a whole year.",
+      body: "We accept profiles one at a time, so an office can flex for a single issue or for a whole year.",
+      photo: "purposeEditorial",
+      alt: "An editor marking a printed manuscript at a wooden desk.",
+      tone: "slate",
     },
     {
       title: "Work that meets your standards and values",
-      body: "We prepare for each interview with your university’s mission in mind, and we write to the standard of your own publications. Your office decides what is published and where.",
+      body: "We write to the standard of your own publications. Your office decides what is published and where.",
+      photo: "purposeInterview",
+      alt: "Two people in conversation at a sunlit table, with notebooks open between them.",
+      tone: "umber",
     },
     {
       title: "Lasting contact with alumni",
-      body: "An extended interview is a kind of attention that few graduates receive from their university after commencement. It gives the alumni engagement office a reason to be in touch that is not a request for a gift, and it can begin a relationship that lasts for years.",
+      body: "An extended interview gives alumni engagement a reason to be in touch that is not a request for a gift.",
+      photo: "purposeAlumni",
+      alt: "A young alumna smiling over her shoulder on a sunlit campus lawn.",
+      tone: "wine",
     },
     {
       title: "A library of the university’s stories",
-      body: "We build a story library for your institution and keep each profile in it. Staff can return to it whenever an issue, an appeal or a campaign calls for a particular kind of story.",
+      body: "Staff can return to the library whenever an issue, an appeal or a campaign calls for a particular kind of story.",
+      photo: "purposeArchive",
+      alt: "Wooden library shelves filled with books, lit by warm daylight.",
+      tone: "charcoal",
     },
+  ] satisfies {
+    title: string;
+    body: string;
+    photo: PhotoName;
+    alt: string;
+    tone: "slate" | "umber" | "wine" | "charcoal";
+  }[],
+  /** Shorter notes that keep the rest of the original argument. */
+  notes: [
     {
       title: "Evidence of what graduates accomplish",
-      body: "Prospective students, parents, donors and trustees all ask what the university’s graduates go on to do. A reported profile answers with a named person and a documented account of a career.",
+      body: "A reported profile answers with a named person and a documented account of a career.",
     },
     {
       title: "One interview, several offices",
-      body: "A person is interviewed once. Advancement, donor relations, enrollment marketing and the newsletter team can each draw on the same profile, and no one is asked to tell the same story twice.",
+      body: "A person is interviewed once. Several offices can draw on the same profile.",
     },
     {
       title: "The questions of an outside reporter",
-      body: "A journalist from outside the institution asks what a reader would ask and does not assume what a member of staff already knows. The profile is easier to follow for readers who have never visited the campus.",
+      body: "A journalist from outside the institution asks what a reader would ask.",
     },
     {
       title: "Continuity from year to year",
-      body: "Staff change and priorities shift. An editorial team that knows your institution, and a library that keeps the work in one place, carry the record forward.",
+      body: "An editorial team that knows your institution carries the record forward.",
     },
   ],
 };
 
-export type OfficeId =
-  "alumni" | "donors" | "enrollment" | "newsletters" | "president";
+export const audiences = {
+  label: "Who we work with",
+  heading: "Written for the offices that tell a university’s story.",
+  cards: [
+    {
+      title: "For Advancement",
+      body: "Profiles give alumni engagement a reason to be in touch, and a library staff can return to for reunions, appeals and campaigns.",
+      href: "#library",
+      cta: "See the story library",
+      tone: "slate",
+    },
+    {
+      title: "For Marketing and Communications",
+      body: "Reported profiles for the magazine, the website and enrollment materials, written to the standard of your own publications.",
+      href: "#approach",
+      cta: "How a profile is made",
+      tone: "umber",
+    },
+  ],
+};
 
-export type Office = {
-  id: OfficeId;
-  label: string;
-  title: string;
-  body: string;
-  /** An example of a plain-language search this office might run. */
-  query: string;
-  results: { photo: PhotoName; kind: string }[];
+export const pullQuote = {
+  text: "What a university’s people go on to do is the strongest evidence of its work.",
 };
 
 export const library = {
   label: "The story library",
-  heading: "We build a searchable story library for your institution.",
-  lead: "The library is private to your institution, and every profile we write for you is kept in it. Each profile is stored in full and described with metadata: the person’s relationship to the university, class year, college, field of study, career and themes. Staff can look a person up by name, filter by any of those fields, or ask a question in plain language and receive an answer drawn from your own stories, with a citation for each profile it uses.",
-  tabsLabel: "How each office uses the library",
-  askLabel: "Ask in plain language",
-  refine: {
-    label: "Refine",
-    options: ["By class year", "By college", "Add a theme"],
-  },
-  queryLabel: "Example search",
-  note: "Illustration with sample data.",
+  heading: "We build a story library for your institution.",
+  lead: "The library is private to your institution. Every profile we write for you is kept in it, so your staff can find the right story for a publication or a campaign.",
+  portraits: [
+    { photo: "portrait5", alt: "A smiling woman outdoors in natural light.", label: "Alumni" },
+    { photo: "portrait6", alt: "A woman in professional attire, smiling outdoors.", label: "Adjuncts and professors" },
+    { photo: "portrait7", alt: "A man standing outdoors in summer light.", label: "Alumni" },
+    { photo: "portrait4", alt: "Two people shaking hands, a gesture of friendship and support for the university.", label: "Friends of the university" },
+  ] satisfies { photo: PhotoName; alt: string; label: string }[],
   offices: [
     {
-      id: "alumni",
-      label: "Alumni engagement",
       title: "Advancement and alumni engagement",
-      body: "The alumni engagement office can find profiles by class, region or profession for the magazine and for reunions. Each interview also renews the university’s contact with the person profiled.",
-      query: "Alumni who work in education, for the fall issue of the magazine",
-      results: [
-        { photo: "portrait1", kind: "Alumni" },
-        { photo: "portrait5", kind: "Alumni" },
-        { photo: "portrait7", kind: "Alumni" },
-      ],
+      body: "Find profiles for the magazine and for reunions. Each interview also renews the university’s contact with the person profiled.",
     },
     {
-      id: "donors",
-      label: "Donor relations",
       title: "Donor relations",
-      body: "Donor relations can search for stories that show what a gift made possible, such as profiles of scholarship recipients, for stewardship reports and proposals.",
-      query: "Scholarship recipients who now work in health care",
-      results: [
-        { photo: "portrait7", kind: "Alumni" },
-        { photo: "portrait5", kind: "Alumni" },
-        { photo: "portrait4", kind: "Friends" },
-      ],
+      body: "Find stories that show what a gift made possible, for stewardship reports and proposals.",
     },
     {
-      id: "enrollment",
-      label: "Enrollment",
       title: "Marketing and enrollment",
-      body: "Marketing and enrollment teams can find graduates by program and career for the website and for admissions materials, so that prospective students and their families can see where a degree has led.",
-      query: "Recent graduates in engineering and computer science",
-      results: [
-        { photo: "portrait7", kind: "Alumni" },
-        { photo: "portrait1", kind: "Alumni" },
-        { photo: "portrait2", kind: "Professors" },
-      ],
+      body: "Find graduates by program and career, so prospective students can see where a degree has led.",
     },
     {
-      id: "newsletters",
-      label: "Newsletters",
-      title: "Newsletter teams",
-      body: "Newsletter editors can match a story to the theme of an issue and excerpt it, with a link to the full profile.",
-      query:
-        "Adjuncts, professors and staff who mentor first-generation students",
-      results: [
-        { photo: "portrait6", kind: "Adjuncts" },
-        { photo: "portrait3", kind: "Staff" },
-        { photo: "portrait2", kind: "Professors" },
-      ],
-    },
-    {
-      id: "president",
-      label: "President’s office",
       title: "The president’s office",
-      body: "Speechwriters can find a named person and a specific account for remarks, annual reports and letters to trustees.",
-      query: "A graduate in public service, for commencement remarks",
-      results: [
-        { photo: "portrait5", kind: "Alumni" },
-        { photo: "portrait1", kind: "Alumni" },
-        { photo: "portrait4", kind: "Friends" },
-      ],
+      body: "Find a named person and a specific account for remarks, annual reports and letters to trustees.",
     },
-  ] satisfies Office[],
-  /** The smaller panels of the grid. All values are sample data. */
-  tiles: {
-    record: {
-      title: "A record for every profile",
-      body: "Each profile carries the fields your staff search by.",
-      status: "Published",
-      fields: [
-        ["Relationship", "Alumni"],
-        ["Class year", "2011"],
-        ["College", "Nursing and Health Sciences"],
-        ["Field of study", "Public health"],
-        ["Career", "Health care administration"],
-      ],
-      themes: ["Service", "First-generation", "Leadership"],
-    },
-    facets: {
-      title: "Search by any field",
-      body: "Filter by theme, career, college or class year, or look a person up by name.",
-      search: "Search by name",
-      groups: [
-        {
-          label: "Theme",
-          options: ["Service", "Research", "Entrepreneurship", "The arts"],
-        },
-        {
-          label: "Career",
-          options: ["Education", "Health care", "Public service", "Business"],
-        },
-        {
-          label: "College",
-          options: [
-            "Arts and Sciences",
-            "Business",
-            "Education",
-            "Engineering",
-          ],
-        },
-      ],
-      range: { label: "Class year", value: "1996 to 2006" },
-    },
-    calendar: {
-      title: "Matched to your editorial calendar",
-      body: "Find the stories that fit an issue, an appeal or a campaign before the planning meeting.",
-      rows: [
-        {
-          when: "Fall magazine",
-          what: "Alumni in education",
-          count: "8 profiles",
-        },
-        {
-          when: "Giving day",
-          what: "Scholarship recipients",
-          count: "5 profiles",
-        },
-        {
-          when: "Reunion weekend",
-          what: "Classes of 1996 and 2001",
-          count: "11 profiles",
-        },
-        {
-          when: "Commencement",
-          what: "Graduates in public service",
-          count: "4 profiles",
-        },
-      ],
-    },
-    decades: {
-      title: "See what the library holds",
-      body: "A view by graduation decade shows where the record is strong and where it is thin.",
-      bars: [
-        { label: "1970s", height: 22 },
-        { label: "1980s", height: 36 },
-        { label: "1990s", height: 58 },
-        { label: "2000s", height: 84 },
-        { label: "2010s", height: 100 },
-        { label: "2020s", height: 48 },
-      ],
-    },
-    privacy: {
-      title: "Private, with sources cited",
-      body: "The library holds only your university’s stories, and every answer links to the profiles it draws on.",
-      badge: "Your university only",
-    },
-  },
+  ],
   method: {
     heading: "How the search works",
-    steps: [
-      {
-        title: "Indexing",
-        body: "Each profile is stored in full and indexed together with its metadata.",
-      },
-      {
-        title: "Retrieval",
-        body: "Semantic search retrieves the passages that best match the meaning of a query, as well as its keywords.",
-      },
-      {
-        title: "A cited answer",
-        body: "A language model composes a short answer from those passages and cites each profile it has used.",
-      },
-    ],
-    note: "This method is called retrieval-augmented generation (RAG). The model is given only passages retrieved from your library. It does not write or alter the profiles.",
+    body: "Staff can look a person up by name, filter by class year, college, career or theme, or ask a question in plain language. Each answer is drawn from your own stories and cites the profiles it uses.",
+    note: "The search uses retrieval-augmented generation. The model is given only passages from your library. It does not write or alter the profiles.",
   },
   /**
    * How the library reaches other systems. The product names are the vendors'
@@ -350,31 +255,8 @@ export const library = {
    * None of this is built yet (2026-11-26): see README, "Before launch".
    */
   connections: {
-    heading: "We connect your library to the systems your offices already use.",
-    items: [
-      {
-        tag: "API",
-        title: "An interface for your systems",
-        body: "Each library has an application programming interface (API). Your website, your data warehouse and your other systems can read profiles, their metadata and search results through it.",
-      },
-      {
-        tag: "MCP",
-        title: "A server for AI assistants",
-        body: "Each library also runs a Model Context Protocol (MCP) server. MCP is an open standard through which AI assistants reach outside sources, so an assistant your staff already use can search the library and cite the profiles it draws on.",
-      },
-      {
-        tag: "CRM",
-        title: "On the record in your CRM",
-        body: "We connect the library to the system your offices work in, so that a profile appears on the record of the person it is about.",
-        systems: [
-          "Blackbaud Raiser’s Edge NXT",
-          "Blackbaud CRM",
-          "Salesforce",
-          "Slate",
-        ],
-      },
-    ] as { tag: string; title: string; body: string; systems?: string[] }[],
-    note: "The API and the MCP server use the same sign-in and permissions as the library. A connection to your CRM is set up with your administrator.",
+    heading: "The library can sit beside the systems your offices already use.",
+    body: "Each library has an API and a Model Context Protocol server, and we connect it to the system your offices work in, such as Blackbaud Raiser’s Edge NXT, Blackbaud CRM, Salesforce or Slate. Your administrator authorizes the connection.",
   },
 };
 
@@ -430,11 +312,10 @@ export const standards = {
 export const story = {
   label: "Our story",
   heading: "Alma grew out of Tom Pfingsten’s reporting for Biola University.",
-  lead: "Tom Pfingsten is Alma’s founder and lead journalist. He has more than two decades of reporting experience, and he spent five years leading communications at Palomar College. Having worked both as a reporter and as the head of a college communications office, he understands institutional priorities as well as the craft of reporting.",
+  lead: "Tom Pfingsten is Alma’s founder and lead journalist. He has more than two decades of reporting experience, and he spent five years leading communications at Palomar College.",
   body: [
-    "Alma’s partnership with Biola University began in 2024. Since then we have had the opportunity to tell the stories of some of Biola’s most notable alumni. Some of those profiles have run as cover stories in Biola Magazine, and together they have helped Biola build a library of its graduates’ stories.",
-    "Alma now offers the same work to other institutions. Each profile is reported and written by an experienced journalist, and each university’s profiles are kept in a story library built for that institution.",
-    "Tom is also a pastor at Emmanuel Baptist Church in Fallbrook, California. Our first work was in Christian higher education, and we are comfortable writing about faith where it is part of a person’s story.",
+    "Alma’s partnership with Biola University began in 2024. Some of those profiles have run as cover stories in Biola Magazine, and together they have helped Biola build a library of its graduates’ stories.",
+    "Alma now offers the same work to other institutions. Tom is also a pastor at Emmanuel Baptist Church in Fallbrook, California, and we are comfortable writing about faith where it is part of a person’s story.",
   ],
   founder: {
     name: "Tom Pfingsten",
@@ -583,7 +464,6 @@ export const footer = {
       links: [
         { href: "#library", label: "Story library" },
         { href: "#search", label: "How the search works" },
-        { href: "#connections", label: "Connections" },
       ],
     },
     {

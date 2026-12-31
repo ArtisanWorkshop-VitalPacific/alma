@@ -27,8 +27,8 @@ torn-paper edges.
 The measured values are in `design/tokens.json`, with a list of what was
 matched, what was substituted and what was not copied.
 
-- Typefaces: DM Sans stands in for Goga, and Newsreader for Azurio. Both of
-  Section's faces are commercial. If Alma licenses them, change `src/app/fonts.ts`.
+- Typefaces: Instrument Serif stands in for Harvey Serif, and Inter for Harvey
+  Sans (ABC Diatype). Both are open-licensed. Harvey's font files are not used.
 - Nothing of Section's own was copied: no logo, illustration, photograph, icon,
   paper texture, copy or font file. The hero illustration and the notebook were
   generated in Higgsfield. The torn edges are drawn in `src/components/Torn.tsx`.
@@ -41,12 +41,21 @@ matched, what was substituted and what was not copied.
 - The voice is Alma's, not Section's: full, measured sentences.
 - The hero's motion is written with GSAP (`gsap`, `@gsap/react`, both under
   GreenSock's standard no-charge licence) in `src/components/Hero.tsx`: the
-  picture settles from a slight zoom, the title rises line by line, the
-  picture moves in as the page scrolls and leans a few pixels away from the
-  cursor. None of it runs when the visitor asks for reduced motion, and the
-  page reads the same without JavaScript.
+  headline rises line by line, then the sentences and the button follow.
+  None of it runs when the visitor asks for reduced motion, and the page
+  reads the same without JavaScript. The hero keeps the campus watercolor,
+  regraded darker, with the headline, the sentences and the calls to action.
+
 - The earlier design (serif headings, a label column beside each section) is
   kept on the branch `v1-prospectus`.
+
+## Navigation dropdowns
+
+The live menu is a row of anchor links. A Harvey-style dropdown panel is in
+`src/components/NavDropdown.tsx`, with its links in `navDropdowns` in
+`src/content/site.ts`. To turn the panels on, set `navDropdowns.enabled` to
+`true`. Library and Our story then show a chevron and a panel. The other
+items stay plain links.
 
 ## Where things live
 
@@ -86,20 +95,27 @@ The copy is written for senior university staff. The rules are at the top of
 | --- | --- |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | The address the contact form emails. Empty until set. |
 | `SITE_INDEXABLE` | Set to `true` at launch. Until then the site tells search engines not to index it. |
-| `NEXT_PUBLIC_SITE_URL` | The live address, for example `https://example.com`. Used for share links. |
+| `NEXT_PUBLIC_SITE_URL` | The live address. Defaults to `https://alma.matt-5bf.workers.dev`. Used for share links. |
 
 ## Images
 
-No image is stored in the repo. `scripts/fetch-images.mjs` downloads each one
-into `public/images` before a build, using the links in `src/content/images.json`.
-A build on Vercel stops if one is missing, unless its entry is marked optional.
+The people portraits are committed in `public/images`, with sources in
+`public/images/CREDITS.md`. `scripts/fetch-images.mjs` still downloads any
+other image that is missing before a build, using `src/content/images.json`.
+A production build stops if one of those is missing, unless its entry is marked optional.
+
+Static hosting: `npm run build` writes the site to `out/`.
 
 | Images | Source | Status |
 | --- | --- | --- |
 | `hero`, `proof`, `notebook` | Generated in Higgsfield | Illustrative. `hero` is the illustration behind the page title. `notebook` is a transparent cutout in the closing band. |
 | `biola-logo` | Biola University's logo, as served on biola.edu | Optional entry. **Needs Biola's approval before the site is public.** See "The Biola logo" below. |
 | `biola-bell-tower`, `biola-library` | Biola University press room stock photos | Need Biola's permission before launch. Scaled down to 2400px wide at build time. Used only in the "Our story" section. The page shows no credit line (removed at Matt's request on 2026-11-26). The source is recorded in `images.json`. |
-| `portrait-1` to `portrait-7` | Unsplash (photographers are listed in `images.json`) | Stock. The page does not label them as stock. The free Unsplash licence does not include model releases. Replace with released or real portraits before launch. |
+| `portrait-1`, `portrait-2`, `portrait-4` | Provided by Matt Weaver | Alumni, adjuncts and professors, and friends of the university. |
+| `portrait-3`, `portrait-5`, `portrait-6`, `portrait-7` | Pexels (photographers in `public/images/CREDITS.md`) | Stock. The page does not label them as stock. |
+| `purpose-editorial`, `purpose-interview`, `purpose-archive` | Pexels (photographers in `public/images/CREDITS.md`) | Purpose tiles. |
+| `purpose-alumni` | Crop of the alumni photograph provided by Matt Weaver | Purpose tile. |
+| `texture-slate`, `texture-umber`, `texture-charcoal`, `texture-wine` | Generated for this site | Distressed-paper panel backgrounds. Not Harvey’s files. |
 
 To make the repo self-contained, save the files into `public/images` under the
 names in `images.json`, delete the two `/public/images/` lines from `.gitignore`,
@@ -178,7 +194,9 @@ What does not exist yet:
   Interface drawings show names and running text as bars. The reference design
   shows customer quotations and before-and-after results. Alma has neither, so
   the "Our story" card shows the facts Matt supplied instead.
-- The library panels carry one caption: "Illustration with sample data."
+- The page carries no dashboard, no sample-data caption and no interface mock.
+  The story library is described in prose, with portraits of the people whose
+  stories it holds.
 - Stock portraits appear only beside a general label such as "Alumni". They are
   never given a name, a quote or a story. The page does not say that they are
   stock (removed at Matt's request on 2026-11-26).

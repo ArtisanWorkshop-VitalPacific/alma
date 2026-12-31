@@ -4,21 +4,18 @@ import { contact, site } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
 import { Heading } from "./Section";
-import { TornEdge } from "./Torn";
-
 /**
- * The closing band. The white page above ends in a torn edge. The form sits
- * on a white card; the notebook is decoration and has no alt text.
+ * The closing band. The form sits on a light card; the notebook is
+ * decoration and has no alt text.
  */
 export function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="on-dark bg-night"
+      className="on-dark paper-charcoal contact-band"
     >
-      <TornEdge color="#ffffff" seed={5} />
-      <div className="wrap grid gap-x-16 gap-y-10 pb-[var(--section)] pt-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.94fr)]">
+      <div className="wrap grid gap-x-16 gap-y-10 pb-[var(--section)] pt-[var(--section)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.94fr)]">
         <div className="flex flex-col">
           <Reveal>
             <p className="sec-label">{contact.label}</p>

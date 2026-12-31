@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cta, nav } from "@/content/site";
+import { cta, nav, navDropdowns } from "@/content/site";
 import { Close, Menu } from "./icons";
+import { NavDropdown } from "./NavDropdown";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,23 +32,42 @@ export function Nav() {
           Alma
         </a>
 
-        <ul className="hidden items-center gap-5 md:flex lg:gap-9">
-          {nav.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="nav-link">
-                {item.label}
-              </a>
-            </li>
-          ))}
+        <ul className="nav-menu hidden md:flex">
+          {nav.map((item) => {
+            const panel = navDropdowns.enabled
+              ? navDropdowns.panels[item.href]
+              : undefined;
+            return (
+              <li key={item.href}>
+                {panel ? (
+                  <NavDropdown
+                    label={item.label}
+                    href={item.href}
+                    links={panel}
+                  />
+                ) : (
+                  <a href={item.href} className="nav-link">
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
-        <div className="flex items-center gap-1.5">
+        <div className="nav-actions">
+          <a
+            href="#library"
+            className="btn btn-outline btn-sm hidden md:inline-flex"
+          >
+            Library
+          </a>
           <a href={cta.href} className="btn btn-primary btn-sm">
             {cta.label}
           </a>
           <button
             type="button"
-            className="-mr-2 grid h-10 w-10 place-items-center rounded-full md:hidden"
+            className="nav-toggle md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -62,19 +82,28 @@ export function Nav() {
         </div>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="md:hidden">
-        <ul className="wrap pb-5 pt-1">
+      <div id="mobile-menu" hidden={!open} className="mobile-menu md:hidden">
+        <ul className="wrap pb-6 pt-2">
           {nav.map((item) => (
             <li key={item.href} className="rule">
               <a
                 href={item.href}
-                className="block py-3.5 text-[1.125rem] font-medium"
+                className="block py-4 text-[1.15rem]"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
               </a>
             </li>
           ))}
+          <li className="pt-4">
+            <a
+              href={cta.href}
+              className="btn btn-primary w-full"
+              onClick={() => setOpen(false)}
+            >
+              {cta.label}
+            </a>
+          </li>
         </ul>
       </div>
     </header>
