@@ -40,7 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# images: downloaded by scripts/fetch-images.mjs at build time.
-# Delete the next two lines and commit the files to make the repo self-contained.
-/public/images/*.jpg
-/public/images/*.png
+# Non-portrait images are still downloaded by scripts/fetch-images.mjs when absent.
+# The people portraits and CREDITS.md are committed.
+/public/images/hero.jpg
+/public/images/proof.jpg
+/public/images/notebook.png
+/public/images/biola-bell-tower.jpg
+/public/images/biola-library.jpg
+/public/images/biola-logo.png

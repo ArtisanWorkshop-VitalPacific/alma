@@ -155,7 +155,7 @@ export function Hero() {
 
   return (
     <section ref={root} id="top" className="hero bg-paper">
-      <div className="wrap-wide">
+      <div className="hero-frame">
         <div className="hero-card">
           <div className="hero-art">
             <Image

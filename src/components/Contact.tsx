@@ -17,7 +17,7 @@ export function Contact() {
       aria-labelledby="contact-heading"
       className="on-dark bg-night"
     >
-      <TornEdge color="#ffffff" seed={5} />
+      <TornEdge color="#faf9f7" seed={5} />
       <div className="wrap grid gap-x-16 gap-y-10 pb-[var(--section)] pt-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.94fr)]">
         <div className="flex flex-col">
           <Reveal>

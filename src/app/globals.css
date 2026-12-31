@@ -3,19 +3,16 @@
 /* ------------------------------------------------------------------
    Alma design tokens
 
-   The system follows the one recorded from sectionai.com on 2026-11-26:
-   a geometric sans for headings and text, a serif for small labels, white
-   and light grey bands, black pill buttons, and torn-paper edges.
+   The look is editorial and enterprise: serif headlines, a quiet sans for
+   the interface, generous space, near-black ink on warm paper, and
+   full-width photographs. Harvey's public site informed the typography,
+   spacing and restraint. None of Harvey's assets, type or copy is used.
 
-   The palette is white, black and grey only, at Matt's direction on
-   2026-11-26. Every interface colour below is a neutral: no hue at all.
-   The reference site's warm off-whites, its blue accent and its amber are
-   not used. Photographs, the hero illustration and a partner's logo keep
-   their own colours.
+   The page itself stays near-black, ivory and parchment. A deep wine
+   palette is reserved for the story-library charts, counts and selected
+   states. Photographs and a partner's logo keep their own colours.
 
-   Sizes, radii and shadows are the measured values. The typefaces
-   are open-licensed stand-ins: DM Sans for Goga and Newsreader for Azurio,
-   which are commercial faces Alma does not hold a licence for.
+   Newsreader stands in for a licensed display serif. DM Sans is the sans.
    The same values are mirrored in design/tokens.json.
    ------------------------------------------------------------------ */
 
@@ -25,25 +22,29 @@
   --breakpoint-lg: 66.75rem; /* 1068px */
   --breakpoint-xl: 90rem; /* 1440px */
 
-  --color-ink: #0a0a0a;
-  --color-ink-2: #474747;
-  --color-ink-3: #686868;
-  --color-paper: #ffffff;
-  --color-mist: #f5f5f5;
-  --color-sand: #f0f0f0;
-  --color-kraft: #ebebeb;
-  --color-line: #e8e8e8;
-  --color-night: #121212;
-  --color-coal: #121212;
-  --color-black: #000000;
-  --color-snow: #ffffff;
-  --color-snow-2: #b5b5b5;
-  --color-snow-3: #909090;
-  /* The accent is black. Accent text is grey. Both are set here and
-     nowhere else, and every tint is mixed from --color-alma. */
-  --color-alma: #121212;
-  --color-alma-ink: #6b6b6b;
-  --color-alma-soft: #8a8a8a;
+  --color-ink: #0f0e0d;
+  --color-ink-2: #33312c;
+  --color-ink-3: #5c5852;
+  --color-paper: #faf9f7;
+  --color-mist: #f3f0ea;
+  --color-sand: #efe6d6;
+  --color-kraft: #e7dfd2;
+  --color-line: #cccac6;
+  --color-night: #0f0e0d;
+  --color-coal: #1f1d1a;
+  --color-black: #0f0e0d;
+  --color-snow: #faf9f7;
+  --color-snow-2: #d4d0c8;
+  --color-snow-3: #a8a39a;
+  /* Near-black remains the interface accent. Wine is only for data. */
+  --color-alma: #0f0e0d;
+  --color-alma-ink: #5c5852;
+  --color-alma-soft: #8a847c;
+  --color-wine: #6b1e2a;
+  --color-wine-deep: #4e1520;
+  --color-wine-mid: #8a3340;
+  --color-wine-rose: #f6e8ea;
+  --color-parchment: #f7f3ec;
 
   --font-sans:
     var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -73,13 +74,20 @@
   --hair: var(--color-line);
   --hair-strong: #d6d6d6;
   --gutter: clamp(1.1875rem, 5.55vw, 5rem);
-  --section: clamp(4rem, 6.7vw, 6rem);
-  --radius-1: 5px;
-  --radius-2: 8px;
-  --radius-3: 14px;
-  --radius-4: 16px;
-  --radius-5: 25px;
-  --shadow-card: 0 8px 20px rgb(0 0 0 / 0.08);
+  --section: clamp(5rem, 8vw, 7.5rem);
+  --radius-1: 4px;
+  --radius-2: 6px;
+  --radius-3: 8px;
+  --radius-4: 8px;
+  --radius-5: 4px;
+  --shadow-card: 0 1px 0 rgb(15 14 13 / 0.04);
+  --viz-wine: #6b1e2a;
+  --viz-wine-deep: #4e1520;
+  --viz-wine-mid: #8a3340;
+  --viz-rose: #f6e8ea;
+  --viz-parchment: #f7f3ec;
+  --viz-grid: #e4ddd2;
+  --viz-track: #e7dfd2;
   /* Paper grain for the torn sheets. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .26  0 0 0 0 .26  0 0 0 0 .26  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
 }
@@ -161,30 +169,30 @@
   .t-hero,
   .t-heading,
   .t-display-2 {
-    /* Goga's medium is a little darker than DM Sans at 500. */
-    font-weight: 540;
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 400;
     text-wrap: balance;
   }
 
-  /* 64/67 on desktop, 42/46 on a phone. */
+  /* Large serif statement, weight 400. */
   .t-hero {
-    font-size: clamp(2.625rem, 3.2vw + 1.1rem, 4rem);
-    letter-spacing: -0.012em;
+    font-size: clamp(2.75rem, 4.2vw + 1rem, 4.75rem);
+    letter-spacing: -0.02em;
     line-height: 1.05;
   }
 
-  /* Section headings: 48/53 on desktop, 32/35 on a phone. */
+  /* Section headings. */
   .t-heading {
-    font-size: clamp(2rem, 2.1vw + 1.1rem, 3rem);
-    letter-spacing: -0.012em;
-    line-height: 1.1;
+    font-size: clamp(2.15rem, 2.4vw + 1.1rem, 3.25rem);
+    letter-spacing: -0.018em;
+    line-height: 1.08;
   }
 
-  /* 36/41 on desktop, 28/32 on a phone. */
   .t-display-2 {
-    font-size: clamp(1.75rem, 1.1vw + 1.25rem, 2.25rem);
-    letter-spacing: -0.012em;
-    line-height: 1.15;
+    font-size: clamp(1.85rem, 1.2vw + 1.3rem, 2.5rem);
+    letter-spacing: -0.016em;
+    line-height: 1.12;
   }
 
   /* Headings of items inside a section. */
@@ -224,26 +232,26 @@
     line-height: 1.4;
   }
 
-  /* The serif label above a heading, and inside fact boxes. */
+  /* Small sans labels. The serif is reserved for headlines. */
   .t-eyebrow,
   .sec-label {
-    color: var(--text-1);
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-size: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
+    color: var(--text-3);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
     font-weight: 500;
-    letter-spacing: -0.005em;
-    line-height: 1.1;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   .numeral {
-    color: var(--accent);
+    color: var(--viz-wine);
     display: block;
     font-family: var(--font-display);
     font-optical-sizing: auto;
-    font-size: 1.5rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
 
@@ -340,16 +348,16 @@
   .btn {
     align-items: center;
     border: 2px solid transparent;
-    border-radius: var(--radius-5);
+    border-radius: 4px;
     cursor: pointer;
     display: inline-flex;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     gap: 0.5rem;
     justify-content: center;
-    letter-spacing: -0.02em;
-    line-height: 1.3125;
-    padding: 0.625rem 1.25rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    padding: 0.7rem 1.15rem;
     transition:
       background-color 0.25s var(--ease-apple),
       border-color 0.25s var(--ease-apple),
@@ -473,7 +481,8 @@
   /* ---------- Navigation ---------- */
 
   .site-nav {
-    background: #fff;
+    background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+    backdrop-filter: blur(16px);
     border-bottom: 1px solid transparent;
     position: sticky;
     top: 0;
@@ -500,9 +509,10 @@
   }
 
   .wordmark {
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
 
@@ -521,14 +531,18 @@
   /* ---------- Hero: one illustrated card with the page title over its sky ---------- */
 
   .hero {
-    padding-top: clamp(0.375rem, 1.4vw, 1.25rem);
+    padding-top: 0;
   }
 
-  /* As tall as the screen allows, up to 800px. */
+  .hero-frame {
+    width: 100%;
+  }
+
+  /* Full-width cinematic frame. */
   .hero-card {
     /* The sky at the top of the illustration. */
     background: #b8d1eb;
-    border-radius: var(--radius-4);
+    border-radius: 0;
     display: grid;
     isolation: isolate;
     min-height: clamp(38rem, min(max(55.5vw, 62svh), 100svh - 5.5rem), 50rem);
@@ -739,16 +753,15 @@
 
   .media {
     background: var(--color-sand);
-    border-radius: var(--radius-3);
-    box-shadow: var(--shadow-card);
+    border-radius: 8px;
     overflow: hidden;
     position: relative;
   }
 
   .card {
-    background: #fff;
-    border-radius: var(--radius-4);
-    box-shadow: var(--shadow-card);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
   }
 
   /* The name of another company's product, set in text. */
@@ -827,8 +840,7 @@
   .person-photo {
     aspect-ratio: 4 / 5;
     background: var(--color-sand);
-    border-radius: var(--radius-3);
-    box-shadow: var(--shadow-card);
+    border-radius: 8px;
     overflow: hidden;
     position: relative;
   }
@@ -873,9 +885,9 @@
   }
 
   .tile {
-    background: #fff;
-    border-radius: var(--radius-4);
-    box-shadow: var(--shadow-card);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
     color: var(--color-ink);
     display: flex;
     flex-direction: column;
@@ -972,14 +984,14 @@
   }
 
   .pill-accent {
-    background: var(--tint);
-    color: var(--color-alma);
+    background: var(--viz-rose);
+    color: var(--viz-wine-deep);
   }
 
   .cite {
-    background: var(--tint);
-    border-radius: 5px;
-    color: var(--color-alma);
+    background: var(--viz-rose);
+    border-radius: 4px;
+    color: var(--viz-wine-deep);
     flex: none;
     font-size: 0.6875rem;
     font-weight: 600;
@@ -1182,9 +1194,9 @@
   }
 
   .tag {
-    background: var(--tint);
+    background: var(--viz-rose);
     border-radius: 99px;
-    color: var(--color-alma);
+    color: var(--viz-wine-deep);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.2;
@@ -1241,9 +1253,9 @@
   }
 
   .f-chip.is-on {
-    background-color: var(--tint);
-    border-color: color-mix(in srgb, var(--color-alma) 55%, transparent);
-    color: var(--color-alma);
+    background-color: var(--viz-rose);
+    border-color: color-mix(in srgb, var(--viz-wine) 45%, transparent);
+    color: var(--viz-wine-deep);
   }
 
   .range-wrap {
@@ -1254,14 +1266,14 @@
   }
 
   .range {
-    background: rgb(0 0 0 / 0.1);
+    background: var(--viz-track);
     border-radius: 99px;
     height: 0.25rem;
     position: relative;
   }
 
   .range-bar {
-    background: var(--color-alma);
+    background: linear-gradient(90deg, var(--viz-wine-deep), var(--viz-wine));
     border-radius: 99px;
     bottom: 0;
     left: 34%;
@@ -1273,7 +1285,7 @@
   .range-bar::before,
   .range-bar::after {
     background: #fff;
-    border: 2px solid var(--color-alma);
+    border: 2px solid var(--viz-wine);
     border-radius: 50%;
     content: "";
     height: 0.75rem;
@@ -1320,14 +1332,30 @@
     margin-top: 0.0625rem;
   }
 
+  .cal-row .pill {
+    background: var(--viz-rose);
+    color: var(--viz-wine-deep);
+    font-weight: 600;
+  }
+
   /* Profiles by graduation decade */
 
   .decades {
     align-items: end;
+    background:
+      linear-gradient(to top, transparent 0, transparent calc(100% - 1px), var(--viz-grid) calc(100% - 1px)),
+      repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent calc(25% - 1px),
+        var(--viz-grid) calc(25% - 1px),
+        var(--viz-grid) 25%
+      );
     display: grid;
     gap: 0.5rem;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     height: 8.5rem;
+    padding-top: 0.25rem;
   }
 
   .decade {
@@ -1339,23 +1367,28 @@
 
   .decade-bar {
     align-self: end;
-    background: var(--color-alma-soft);
-    border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(180deg, var(--viz-wine-mid), var(--viz-wine-deep));
+    border-radius: 3px 3px 1px 1px;
     height: var(--h);
     transform-origin: bottom;
   }
 
+  .decade:nth-child(5) .decade-bar {
+    background: linear-gradient(180deg, var(--viz-wine), var(--viz-wine-deep));
+  }
+
   .decade-label {
-    color: var(--color-ink-3);
+    color: var(--color-ink-2);
     font-size: 0.6875rem;
+    font-weight: 500;
     text-align: center;
   }
 
   .priv-badge {
     align-items: center;
-    background: var(--tint);
+    background: var(--viz-rose);
     border-radius: 99px;
-    color: var(--color-alma);
+    color: var(--viz-wine-deep);
     display: inline-flex;
     font-size: 0.75rem;
     font-weight: 500;
@@ -1618,9 +1651,9 @@
 
   5%,
   30% {
-    background-color: var(--tint);
-    border-color: color-mix(in srgb, var(--color-alma) 55%, transparent);
-    color: var(--color-alma);
+    background-color: var(--viz-rose);
+    border-color: color-mix(in srgb, var(--viz-wine) 45%, transparent);
+    color: var(--viz-wine-deep);
   }
 }
 

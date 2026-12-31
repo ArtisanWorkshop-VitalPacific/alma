@@ -1,8 +1,8 @@
 import localFont from "next/font/local";
 
 /**
- * DM Sans (headings, text and interface). It has an optical-size axis, so
- * large headings pick up the tighter display cut automatically.
+ * DM Sans: body copy, navigation, buttons and interface. Headlines use the
+ * serif, in the editorial pairing of a statement face over a quiet sans.
  */
 export const dmSans = localFont({
   src: "../fonts/DMSans-opsz.woff2",
@@ -14,8 +14,8 @@ export const dmSans = localFont({
 });
 
 /**
- * Newsreader (serif accent): the small labels above headings and the labels
- * inside fact boxes.
+ * Newsreader: hero and section headlines, the wordmark, and large numerals.
+ * Always set at weight 400, so the serif carries the statement without bold.
  */
 export const newsreader = localFont({
   src: "../fonts/Newsreader-opsz.woff2",
